@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Task</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #283048, #859398);
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+    .container {
+      background: #1e1e2f;
+      padding: 25px;
+      border-radius: 15px;
+      width: 420px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .input-group input,
+    .input-group textarea,
+    .input-group button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .input-group input, .input-group textarea {
+      width: 100%;
+    }
+    textarea { resize: none; height: 60px; }
+    .input-group button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .input-group button:hover { background: #45a049; }
+    .nav-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #2196F3;
+      color: white;
+      border-radius: 10px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .nav-btn:hover { background: #0b7dda; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>➕ Add Task</h2>
+    <div class="input-group">
+      <input type="text" id="taskTitle" placeholder="Task Title">
+      <textarea id="taskDetails" placeholder="Task Details"></textarea>
+      <input type="datetime-local" id="dateTimeInput">
+      <button onclick="addTask()">Add Task</button>
+    </div>
+    <button class="nav-btn" onclick="window.location.href='view.html'">➡ View Tasks</button>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function addTask() {
+      const title = document.getElementById("taskTitle").value.trim();
+      const details = document.getElementById("taskDetails").value.trim();
+      const dateTime = document.getElementById("dateTimeInput").value;
+
+      if (title === "") return alert("Please enter a task title!");
+
+      const task = {
+        title,
+        details,
+        dateTime,
+        completed: false
+      };
+
+      tasks.push(task);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+
+      document.getElementById("taskTitle").value = "";
+      document.getElementById("taskDetails").value = "";
+      document.getElementById("dateTimeInput").value = "";
+      alert("✅ Task added successfully!");
+    }
+  </script>
+</body>
+</html>
